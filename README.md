@@ -1,30 +1,73 @@
-# repository-template
+# Mode Dock
 
-The starting point for my new repositories: community files, issue templates, Dependabot, and GitHub Actions that check the code, docs and configuration using the shared configurations in [fharper/gh-configs](https://github.com/fharper/gh-configs).
+An OBS Studio dock with one button per recording mode. Clicking a button switches OBS to the profile and the scene that share the button's name, so changing from a tutorial setup to a vertical shorts setup is one click instead of two menus.
 
-## After creating a repository from it
+The plugin ships with two modes, `Tutorials` and `Shorts`.
 
-1. Delete the workflows the project doesn't need (see below).
-2. Replace the [license](LICENSE) if the project needs a different one.
-3. If you keep `update-license.yml`, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. It's off by default and settings aren't copied from a template.
-4. Upload a social preview in **Settings → General → Social preview → Edit**: a PNG, JPG or GIF under 1 MB, ideally 1280×640. It's a setting, so it isn't copied from a template.
-5. Replace this README.
+## Heads-up
 
-## Workflows
+I didn't write this code, and I haven't reviewed it. It was written entirely by an AI coding agent, to solve one very specific problem in my own setup. It works for me, but that's the only guarantee I can give, so read it before you run it.
 
-These fail with a message naming the file to delete when the project has none of what they check:
+I'm sharing it because it might be useful to someone else, and putting useful things online is still something I care about.
 
-| Workflow | Checks | Delete when the project has no… |
-| --- | --- | --- |
-| `check-cpp.yml` | C++ with cppcheck, and clang-format when there's a `.clang-format` | C++ (also delete `.tools/cppcheck/` and `.tools/clang-format/`, and their lines in the `pip` entry of `.github/dependabot.yml`) |
-| `check-css.yml` | CSS with stylelint | CSS (also delete `.tools/stylelint/`) |
-| `check-docker.yml` | Dockerfile with hadolint | Dockerfile (also delete `.tools/hadolint/` and the `docker` entry in `.github/dependabot.yml`) |
-| `check-json.yml` | JSON syntax | JSON |
-| `check-nodejs.yml` | JavaScript with ESLint and neostandard | `package.json` (also delete `.tools/eslint/`) |
-| `check-shell.yml` | `sh`, `bash`, `dash` and `ksh` scripts with ShellCheck | shell scripts other than zsh (also delete `.tools/shellcheck/` and its line in the `pip` entry of `.github/dependabot.yml`) |
-| `check-svg.yml` | SVG files against SVG 1.1, which needs the XML declaration and SVG 1.1 DOCTYPE | SVG |
-| `check-terraform.yml` | Terraform with TFLint | Terraform |
-| `check-zsh.yml` | zsh scripts with `zsh -n` and ZShellCheck | zsh scripts (also delete `.tools/zshellcheck/` and its line in the `gomod` entry of `.github/dependabot.yml`) |
-| `update-license.yml` | Copyright year in the license | Year in its license |
+Since it's built around my own needs, I may not merge pull requests, especially ones that take it in a different direction. Suggestions and issues are still welcome: if something is broken or there's a better way to do it, I'd like to know. And if you need it to work differently, fork it and make it yours.
 
-The other workflows apply to every repository: commit messages, signed commits, issue labels and assignment, Markdown, links, spelling and style, YAML, GitHub Actions and GitHub configuration.
+## Requirements
+
+- A Mac with Apple silicon, on macOS 13 or later
+- [OBS Studio](https://obsproject.com) 33.0.1, installed in `/Applications`
+- Xcode Command Line Tools (`xcode-select --install`), for `clang++`, `git` and `codesign`
+
+## Set up OBS
+
+For each mode, OBS needs both of these, named exactly like the mode:
+
+1. A profile (**Profile > New**). This holds the output settings, such as a 1920x1080 canvas for `Tutorials` and 1080x1920 for `Shorts`.
+2. A scene in your scene collection.
+
+Names are case-sensitive.
+
+## Build
+
+```sh
+git clone https://github.com/fharper/obs-mode-dock.git
+cd obs-mode-dock
+./build.sh
+```
+
+The first run downloads the headers the plugin compiles against into `vendor/`: the OBS 33.0.1 sources, Qt 6.11.1 from [obs-deps](https://github.com/obsproject/obs-deps) (checked against a SHA-256 hash) and [simde](https://github.com/simd-everywhere/simde). That's about 50 MB, fetched once. The plugin then links against the libraries inside `OBS.app`, so it always matches the OBS you run.
+
+The result is `build/mode-dock.plugin`.
+
+## Install
+
+Quit OBS, then copy the plugin into your OBS plugins folder:
+
+```sh
+mkdir -p ~/Library/Application\ Support/obs-studio/plugins
+cp -R build/mode-dock.plugin ~/Library/Application\ Support/obs-studio/plugins/
+```
+
+Start OBS and open **Docks > Mode**. The dock opens floating; drag it wherever you want it.
+
+## Change the modes
+
+The buttons come from one line in `src/mode-dock.cpp`:
+
+```cpp
+static const char *MODES[] = {"Tutorials", "Shorts"};
+```
+
+Edit the list, run `./build.sh` again and reinstall. Each name needs a matching profile and scene in OBS.
+
+## Troubleshooting
+
+If a button does nothing, check the OBS log (**Help > Log Files > View Current Log**) for lines starting with `[mode-dock]`:
+
+- `Could not switch to profile '<name>'`: most likely no profile with that exact name.
+- `No scene named '<name>'`: no scene with that exact name in the current scene collection.
+- `Switched to '<name>'`: both worked.
+
+## License
+
+Released into the public domain under [The Unlicense](LICENSE).
