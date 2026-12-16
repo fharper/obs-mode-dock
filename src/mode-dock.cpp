@@ -16,7 +16,8 @@
 #include <cstring>
 #include <iterator>
 
-OBS_DECLARE_MODULE()
+// The semicolon lets cppcheck parse the rest of the file.
+OBS_DECLARE_MODULE();
 
 static const char *MODES[] = {"Tutorials", "Shorts"};
 
