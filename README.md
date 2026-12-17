@@ -35,7 +35,7 @@ cd obs-mode-dock
 ./build.sh
 ```
 
-The first run downloads the headers the plugin compiles against into `vendor/`: the OBS 33.0.1 sources, Qt 6.11.1 from [obs-deps](https://github.com/obsproject/obs-deps) (checked against a SHA-256 hash) and [simde](https://github.com/simd-everywhere/simde). That's about 50 MB, fetched once. The plugin then links against the libraries inside `OBS.app`, so it always matches the OBS you run.
+The first run downloads the headers the plugin compiles against into `vendor/`: the OBS 33.0.1 sources, Qt 6.11.1 from [obs-deps](https://github.com/obsproject/obs-deps) (checked against a SHA-256 hash) and [SIMD Everywhere](https://github.com/simd-everywhere/simde). That's about 50 MB, fetched once. The plugin then links against the libraries inside `OBS.app`, so it always matches the OBS you run.
 
 The result is `build/mode-dock.plugin`.
 
