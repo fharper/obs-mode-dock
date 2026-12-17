@@ -1,4 +1,4 @@
-# Mode Dock
+# The Switcheroo
 
 An OBS Studio dock with one button per recording mode. Clicking a button switches OBS to the profile and the scene that share the button's name, so changing from a tutorial setup to a vertical shorts setup is one click instead of two menus.
 
@@ -30,14 +30,14 @@ Names are case-sensitive.
 ## Build
 
 ```sh
-git clone https://github.com/fharper/obs-mode-dock.git
-cd obs-mode-dock
+git clone https://github.com/fharper/the-switcheroo.git
+cd the-switcheroo
 ./build.sh
 ```
 
 The first run downloads the headers the plugin compiles against into `vendor/`: the OBS 33.0.1 sources, Qt 6.11.1 from [obs-deps](https://github.com/obsproject/obs-deps) (checked against a SHA-256 hash) and [SIMD Everywhere](https://github.com/simd-everywhere/simde). That's about 50 MB, fetched once. The plugin then links against the libraries inside `OBS.app`, so it always matches the OBS you run.
 
-The result is `build/mode-dock.plugin`.
+The result is `build/the-switcheroo.plugin`.
 
 ## Install
 
@@ -45,14 +45,14 @@ Quit OBS, then copy the plugin into your OBS plugins folder:
 
 ```sh
 mkdir -p ~/Library/Application\ Support/obs-studio/plugins
-cp -R build/mode-dock.plugin ~/Library/Application\ Support/obs-studio/plugins/
+cp -R build/the-switcheroo.plugin ~/Library/Application\ Support/obs-studio/plugins/
 ```
 
-Start OBS and open **Docks > Mode**. The dock opens floating; drag it wherever you want it.
+Start OBS and open **Docks > The Switcheroo**. The dock opens floating; drag it wherever you want it.
 
 ## Change the modes
 
-The buttons come from one line in `src/mode-dock.cpp`:
+The buttons come from one line in `src/the-switcheroo.cpp`:
 
 ```cpp
 static const char *MODES[] = {"Tutorials", "Shorts"};
@@ -62,7 +62,7 @@ Edit the list, run `./build.sh` again and reinstall. Each name needs a matching 
 
 ## Troubleshooting
 
-If a button does nothing, check the OBS log (**Help > Log Files > View Current Log**) for lines starting with `[mode-dock]`:
+If a button does nothing, check the OBS log (**Help > Log Files > View Current Log**) for lines starting with `[the-switcheroo]`:
 
 - `Could not switch to profile '<name>'`: most likely no profile with that exact name.
 - `No scene named '<name>'`: no scene with that exact name in the current scene collection.

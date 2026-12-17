@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# Builds mode-dock.plugin against the OBS.app on this Mac.
+# Builds the-switcheroo.plugin against the OBS.app on this Mac.
 # Headers come from vendor/ (OBS 33.0.1 sources, the matching Qt 6.11.1, and simde),
 # which is downloaded on the first run.
 set -e # noka: ZC1143
@@ -9,7 +9,7 @@ OBS=/Applications/OBS.app/Contents/Frameworks
 VENDOR=$HERE/vendor
 SRC=$VENDOR/obs-studio
 QT=$VENDOR/qt6/lib
-OUT=$HERE/build/mode-dock.plugin/Contents/MacOS
+OUT=$HERE/build/the-switcheroo.plugin/Contents/MacOS
 
 OBS_TAG=33.0.1
 SIMDE_TAG=v0.8.2
@@ -57,28 +57,28 @@ mkdir -p "$OUT"
 clang++ -std=c++17 -arch arm64 -mmacosx-version-min=13.0 -fPIC -O2 -c \
   -I$HERE/build/include -I$SRC/libobs -I$SRC/frontend/api -I$VENDOR/simde \
   -F$QT \
-  $HERE/src/mode-dock.cpp -o $HERE/build/mode-dock.o
+  $HERE/src/the-switcheroo.cpp -o $HERE/build/the-switcheroo.o
 
 clang++ -arch arm64 -mmacosx-version-min=13.0 -bundle \
-  $HERE/build/mode-dock.o \
+  $HERE/build/the-switcheroo.o \
   -F$OBS -framework libobs -framework QtCore -framework QtGui -framework QtWidgets \
   $OBS/obs-frontend-api.dylib \
   -Wl,-rpath,@executable_path/../Frameworks \
-  -o $OUT/mode-dock
+  -o $OUT/the-switcheroo
 
-cat > $HERE/build/mode-dock.plugin/Contents/Info.plist <<'EOF'
+cat > $HERE/build/the-switcheroo.plugin/Contents/Info.plist <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleIdentifier</key><string>com.fharper.mode-dock</string>
-  <key>CFBundleName</key><string>mode-dock</string>
-  <key>CFBundleExecutable</key><string>mode-dock</string>
+  <key>CFBundleIdentifier</key><string>com.fharper.the-switcheroo</string>
+  <key>CFBundleName</key><string>the-switcheroo</string>
+  <key>CFBundleExecutable</key><string>the-switcheroo</string>
   <key>CFBundlePackageType</key><string>BNDL</string>
   <key>CFBundleVersion</key><string>1.0</string>
 </dict>
 </plist>
 EOF
 
-codesign --force --sign - $HERE/build/mode-dock.plugin
-print -r -- "Built $HERE/build/mode-dock.plugin"
+codesign --force --sign - $HERE/build/the-switcheroo.plugin
+print -r -- "Built $HERE/build/the-switcheroo.plugin"

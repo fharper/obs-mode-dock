@@ -1,4 +1,4 @@
-// Mode Dock: an OBS dock with one button per recording mode.
+// The Switcheroo: an OBS dock with one button per recording mode.
 // Each button switches to the profile and the scene that share its name,
 // and the button of the mode that is on stays highlighted.
 // Buttons are clicked on the UI thread, which is where OBS expects
@@ -74,7 +74,7 @@ static bool switch_profile(const char *name)
 
 	// OBS silently ignores an unknown profile name, so check that it took.
 	if (!is_current_profile(name)) {
-		blog(LOG_WARNING, "[mode-dock] Could not switch to profile '%s'", name);
+		blog(LOG_WARNING, "[the-switcheroo] Could not switch to profile '%s'", name);
 		return false;
 	}
 	return true;
@@ -84,7 +84,7 @@ static bool switch_scene(const char *name)
 {
 	obs_source_t *scene = obs_get_source_by_name(name);
 	if (!scene) {
-		blog(LOG_WARNING, "[mode-dock] No scene named '%s'", name);
+		blog(LOG_WARNING, "[the-switcheroo] No scene named '%s'", name);
 		return false;
 	}
 	obs_frontend_set_current_scene(scene);
@@ -97,7 +97,7 @@ static void switch_mode(const char *name)
 	bool profile = switch_profile(name);
 	bool scene = switch_scene(name);
 	if (profile && scene)
-		blog(LOG_INFO, "[mode-dock] Switched to '%s'", name);
+		blog(LOG_INFO, "[the-switcheroo] Switched to '%s'", name);
 }
 
 bool obs_module_load(void)
@@ -121,7 +121,7 @@ bool obs_module_load(void)
 	layout->addStretch();
 
 	// OBS takes ownership of the widget only when the dock is added.
-	if (!obs_frontend_add_dock_by_id("mode-dock", "Mode", dock)) {
+	if (!obs_frontend_add_dock_by_id("the-switcheroo", "The Switcheroo", dock)) {
 		delete dock;
 		return false;
 	}
@@ -137,5 +137,5 @@ void obs_module_unload(void)
 
 const char *obs_module_name(void)
 {
-	return "Mode Dock";
+	return "The Switcheroo";
 }
