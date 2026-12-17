@@ -67,7 +67,3 @@ If a button does nothing, check the OBS log (**Help > Log Files > View Current L
 - `Could not switch to profile '<name>'`: most likely no profile with that exact name.
 - `No scene named '<name>'`: no scene with that exact name in the current scene collection.
 - `Switched to '<name>'`: both worked.
-
-## License
-
-Released into the public domain under [The Unlicense](LICENSE).
