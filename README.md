@@ -15,7 +15,7 @@ Since it's built around my own needs, I may not merge pull requests, especially 
 ## Requirements
 
 - A Mac with Apple silicon, on macOS 13 or later
-- [OBS Studio](https://obsproject.com) 33.0.1, installed in `/Applications`
+- [OBS Studio](https://obsproject.com) 33.0.3, installed in `/Applications`
 - Xcode Command Line Tools (`xcode-select --install`), for `clang++`, `git` and `codesign`
 
 ## Set up OBS

@@ -17,7 +17,7 @@ QT_DEPS=2026-08-26
 QT_SHA256=900ac2df4a20c19f58de20f671d63a38591ec99d2c737e1b6f1d529383a37868
 
 if [[ ! -d $OBS ]]; then
-  print -r -- "OBS not found at /Applications/OBS.app. Install OBS $OBS_TAG first." >&2
+  print -r -- "OBS not found at /Applications/OBS.app. Install OBS first." >&2
   exit 1
 fi
 
