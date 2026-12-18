@@ -34,6 +34,7 @@ jobs:
           gh release download "$tag" --repo obsproject/obs-studio --pattern "$dmg" --dir "$RUNNER_TEMP"
           digest=$(gh release view "$tag" --repo obsproject/obs-studio --json assets --jq ".assets[] | select(.name == \"$dmg\") | .digest")
           echo "${digest#sha256:}  $RUNNER_TEMP/$dmg" | shasum -a 256 -c
+          mkdir -p "$RUNNER_TEMP/obs" # diskutil on macOS 26 needs the mount point to exist
           diskutil image attach --readOnly --nobrowse --mountPoint "$RUNNER_TEMP/obs" "$RUNNER_TEMP/$dmg"
           cp -R "$RUNNER_TEMP/obs/OBS.app" /Applications/
           diskutil eject "$RUNNER_TEMP/obs"
