@@ -1,0 +1,47 @@
+---
+name: Release
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+
+      - name: Checkout this repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Check the tag matches the plugin version
+        run: |
+          version=$(sed -n 's/^VERSION=//p' build.sh)
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error file=build.sh::VERSION is $version, but the tag is $GITHUB_REF_NAME. Set it to $GITHUB_REF_NAME, commit, then tag that commit."
+            exit 1
+          fi
+
+      # build.sh links against /Applications/OBS.app, so install the OBS version its headers come from
+      - name: Install OBS
+        run: |
+          tag=$(sed -n 's/^OBS_TAG=//p' build.sh)
+          dmg="OBS-Studio-$tag-macOS-Apple.dmg"
+          gh release download "$tag" --repo obsproject/obs-studio --pattern "$dmg" --dir "$RUNNER_TEMP"
+          digest=$(gh release view "$tag" --repo obsproject/obs-studio --json assets --jq ".assets[] | select(.name == \"$dmg\") | .digest")
+          echo "${digest#sha256:}  $RUNNER_TEMP/$dmg" | shasum -a 256 -c
+          diskutil image attach --readOnly --nobrowse --mountPoint "$RUNNER_TEMP/obs" "$RUNNER_TEMP/$dmg"
+          cp -R "$RUNNER_TEMP/obs/OBS.app" /Applications/
+          diskutil eject "$RUNNER_TEMP/obs"
+
+      - name: Build the plugin
+        run: ./build.sh
+
+      - name: Publish the release
+        run: |
+          ditto -c -k --keepParent build/the-switcheroo.plugin the-switcheroo.plugin.zip
+          gh release create "$GITHUB_REF_NAME" the-switcheroo.plugin.zip --generate-notes

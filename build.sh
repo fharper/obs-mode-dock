@@ -11,6 +11,7 @@ SRC=$VENDOR/obs-studio
 QT=$VENDOR/qt6/lib
 OUT=$HERE/build/the-switcheroo.plugin/Contents/MacOS
 
+VERSION=1.0.0
 OBS_TAG=33.0.1
 SIMDE_TAG=v0.8.2
 QT_DEPS=2026-08-26
@@ -66,7 +67,7 @@ clang++ -arch arm64 -mmacosx-version-min=13.0 -bundle \
   -Wl,-rpath,@executable_path/../Frameworks \
   -o $OUT/the-switcheroo
 
-cat > $HERE/build/the-switcheroo.plugin/Contents/Info.plist <<'EOF'
+cat > $HERE/build/the-switcheroo.plugin/Contents/Info.plist <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -75,7 +76,8 @@ cat > $HERE/build/the-switcheroo.plugin/Contents/Info.plist <<'EOF'
   <key>CFBundleName</key><string>the-switcheroo</string>
   <key>CFBundleExecutable</key><string>the-switcheroo</string>
   <key>CFBundlePackageType</key><string>BNDL</string>
-  <key>CFBundleVersion</key><string>1.0</string>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$VERSION</string>
 </dict>
 </plist>
 EOF

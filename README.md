@@ -67,3 +67,12 @@ If a button does nothing, check the OBS log (**Help > Log Files > View Current L
 - `Could not switch to profile '<name>'`: most likely no profile with that exact name.
 - `No scene named '<name>'`: no scene with that exact name in the current scene collection.
 - `Switched to '<name>'`: both worked.
+
+## Release a new version
+
+Set `VERSION` in `build.sh` to the new version, following [semantic versioning](https://semver.org), and commit it. Then push a tag with the same name, and GitHub builds the plugin and publishes the release:
+
+```sh
+git tag 1.2.0
+git push origin 1.2.0
+```
